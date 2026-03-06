@@ -287,6 +287,46 @@
                 </div>
             </section>
 
+            <!-- Vocal Tract Coach Panel -->
+            <section class="panel vocal-tract-panel glass">
+                <div class="vocal-tract-header">
+                    <h2>Vocal Tract Coach <span class="tooltip"
+                            data-tooltip="声道の断面形状をリアルタイムで可視化します。フォルマント（F1-F5）の値に応じて声道の形が変化し、ターゲット音色を選択すると半透明のゴースト形状と、パラメータの差分に基づくコーチング指示が表示されます。">[?]</span>
+                    </h2>
+                    <div class="target-selector">
+                        <label for="target-timbre">Target:</label>
+                        <select id="target-timbre" class="target-select">
+                            <option value="none">-- Free Mode --</option>
+                            <optgroup label="Yell Targets">
+                            </optgroup>
+                            <optgroup label="Whoop Targets">
+                            </optgroup>
+                            <optgroup label="Vowel Targets">
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                <div class="vocal-tract-body">
+                    <div class="tract-canvas-container">
+                        <canvas id="tract-canvas"></canvas>
+                    </div>
+                    <div class="coaching-sidebar" id="coaching-sidebar">
+                        <div class="match-score-display" id="match-score-container">
+                            <div class="match-score-header">
+                                <span class="match-label">Match</span>
+                                <span class="match-value" id="match-score">—</span>
+                            </div>
+                            <div class="match-progress-bar">
+                                <div class="match-progress-fill" id="match-progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="coaching-hints" id="coaching-hints">
+                            <div class="hint-placeholder">Select a Target to see coaching hints</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Visualizer Panel -->
             <section class="panel visualizer-panel glass">
                 <div class="canvas-header">
@@ -338,6 +378,9 @@
         <span>Based on: <a href="https://amzn.to/47i62o1" target="_blank" rel="noopener">Practical Vocal Acoustics:
                 Pedagogic Applications for Teachers and Singers</a> — Kenneth Bozeman (NATS Books)</span>
     </footer>
+    <script src="vocal-tract-data.js"></script>
+    <script src="vocal-tract.js"></script>
+    <script src="coaching-engine.js"></script>
     <script src="main.js"></script>
 </body>
 
